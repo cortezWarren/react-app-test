@@ -5,9 +5,22 @@ const ToDo = () => {
     const [mockData, setMockData] = useState([]);
 
     useEffect(() => {
-        fetch('http://localhost:5000/todos')
-        .then((res) => res.json())
-        .then(data => setMockData(data))
+        // fetch('http://localhost:5000/todos')
+        // .then((res) => res.json())
+        // .then(data => setMockData(data))
+        async function fetchData() {
+            try {
+                const response = await fetch('http://localhost:5000/todos');
+                if (!response.ok) {
+                    throw new Error('Network response was not ok');
+                }
+                const data = await response.json();
+                setMockData(data);
+            } catch (error) {
+                console.error('Error fetching data:', error);
+            }
+        }
+        fetchData();
     }, []);
 
     const handleAddTask = (newTask) => {
