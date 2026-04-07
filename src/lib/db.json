@@ -1,6 +1,8 @@
 {
   "todos": [
     { "id": 1, "task": "React is Awesome", "status": "Completed" },
-    { "id": 2, "task": "JSON Server Guide", "status": "Pending" }
+    { "id": 2, "task": "JSON Server Guide", "status": "Pending" },
+    { "id": 3, "task": "New Task", "status": "Completed" },
+    { "id": 4, "task": "Task 1", "status": "Pending" }
   ]
 }

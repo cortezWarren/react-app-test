@@ -1,16 +1,16 @@
 import './App.css'
-import { Header } from './components/Header'
-import { Content } from './components/Content'
-import { Footer } from './components/Footer'
-
+import { Home as MyHome}from './pages/Home'
+import Favorites from './pages/Favorites'
+import { Routes, Route } from 'react-router-dom'
 function App() {
 
   return (
-    <>
-      <Header/>
-      <Content name="John"/>
-      <Footer/>
-    </>
+    <main className='main-content'>
+      <Routes>
+        <Route path='/' element={<MyHome/>}/>
+        <Route path='/favorites' element={<Favorites/>}/>
+      </Routes>
+    </main>
   )
 }
 
